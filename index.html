@@ -129,10 +129,10 @@
             </div>
         </header>
 
-        <!-- Dashboard Content Container (Used for hiding/showing when navigating) -->
-        <div id="dashboard-content" class="space-y-8 hidden">
+        <!-- === 1. DASHBOARD CONTENT (Initial View) === -->
+        <div id="dashboard-content" class="page-content space-y-8 mt-8">
             <!-- KPI Cards (Count of projects by stage) -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Total Projects -->
                 <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-emerald-600">
                     <div class="text-sm font-medium text-gray-500">Total Projects</div>
@@ -173,7 +173,7 @@
             <!-- Main Content Area: Recent Submissions & Activity Log -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <!-- Recent Submissions Table (Placeholder for 3.7 Simple Proposal Submission) -->
+                <!-- Recent Submissions Table -->
                 <div class="lg:col-span-2 bg-white p-6 rounded-xl card-shadow overflow-x-auto">
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Submissions</h2>
                     <table class="min-w-full divide-y divide-gray-200">
@@ -204,20 +204,11 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 day ago</td>
                             </tr>
-                            <!-- Example 3 -->
-                            <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer" onclick="viewProject('P-2024-043')">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Sustainable Agriculture Program</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Adaptation</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 days ago</td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- High-Level Activity Log Indicators (Placeholder for 3.4 Audit Logging) -->
+                <!-- High-Level Activity Log Indicators -->
                 <div class="bg-white p-6 rounded-xl card-shadow">
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">High-Level Activity</h2>
                     <ul class="space-y-4">
@@ -257,9 +248,224 @@
                 </div>
             </div>
         </div>
+
+        <!-- === 2. MY PROJECTS CONTENT (Hidden by default) === -->
+        <div id="my-projects-content" class="page-content hidden space-y-6 mt-8">
+            <p class="text-gray-600">Overview of all climate change project proposals managed or associated with your profile, showing the current stage in the basic project pipeline (Concept, Submission, Review, Approval, Implementation).</p>
+            
+            <!-- Filters & Search -->
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 bg-white p-4 rounded-xl card-shadow">
+                <input type="text" placeholder="Search by Project Title or ID..." class="flex-grow p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+                <select class="p-2 border border-gray-300 rounded-lg">
+                    <option>Filter by Stage</option>
+                    <option>Concept</option>
+                    <option>Submission</option>
+                    <option>Review</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                </select>
+                <button class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">Apply Filters</button>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="bg-white p-6 rounded-xl card-shadow overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stage</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Update</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">P-2024-045</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Coastal Erosion Resilience</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Review</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 hours ago</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium"><a href="javascript:void(0)" onclick="viewProject('P-2024-045')" class="text-blue-600 hover:text-blue-900">View Details</a></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">P-2024-043</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sustainable Agriculture Program</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Approved</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 days ago</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium"><a href="javascript:void(0)" onclick="viewProject('P-2024-043')" class="text-blue-600 hover:text-blue-900">View Details</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- === 3. REVIEWS CONTENT (Hidden by default) === -->
+        <div id="reviews-content" class="page-content hidden space-y-6 mt-8">
+            <p class="text-gray-600">List of project submissions currently assigned to you for assessment, comments, and status change within the basic workflow engine.</p>
+            
+            <div class="bg-white p-6 rounded-xl card-shadow overflow-x-auto">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Pending Reviews (Priority)</h3>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Deadline</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr class="hover:bg-red-50 transition duration-150 cursor-pointer">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-red-600">P-2024-039</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Regional Water Management Strategy</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-bold">Overdue</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium"><a href="javascript:void(0)" onclick="alertMessage('Review Form for P-039 loaded.')" class="text-red-600 hover:text-red-900">Start Review</a></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">P-2024-044</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Renewable Energy Microgrid</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">7 days</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium"><a href="javascript:void(0)" onclick="alertMessage('Review Form for P-044 loaded.')" class="text-blue-600 hover:text-blue-900">Start Review</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- === 4. DOCUMENTS CONTENT (Hidden by default) === -->
+        <div id="documents-content" class="page-content hidden space-y-6 mt-8">
+            <p class="text-gray-600">Central repository for project documents, templates, and publicly released reports, including basic version control access (view history, replace documents).</p>
+
+            <!-- Search and Upload -->
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <input type="text" placeholder="Search Document Name or Project ID..." class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+                <button class="px-4 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">Search</button>
+                <button class="px-4 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition">Upload New Document</button>
+            </div>
+
+            <!-- Documents List -->
+            <div class="bg-white p-6 rounded-xl card-shadow overflow-x-auto">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Latest Documents</h3>
+                <ul class="divide-y divide-gray-200">
+                    <li class="flex justify-between items-center p-3 hover:bg-gray-50 transition duration-150">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <div>
+                                <p class="font-medium text-gray-900">Proposal Template - Adaptation (V3.0)</p>
+                                <p class="text-sm text-gray-500">Public Document. Latest Version: 3.0</p>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <a href="javascript:void(0)" onclick="alertMessage('Downloading V3.0...')" class="text-sm text-blue-600 hover:text-blue-800">Download</a>
+                            <a href="javascript:void(0)" onclick="alertMessage('Viewing Version History...')" class="text-sm text-gray-600 hover:text-gray-800">History</a>
+                        </div>
+                    </li>
+                    <li class="flex justify-between items-center p-3 hover:bg-gray-50 transition duration-150">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2M7 7h10"></path></svg>
+                            <div>
+                                <p class="font-medium text-gray-900">P-2024-045: Technical Report (V2.1)</p>
+                                <p class="text-sm text-gray-500">Internal Document. Latest Version: 2.1</p>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <a href="javascript:void(0)" onclick="alertMessage('Downloading V2.1...')" class="text-sm text-blue-600 hover:text-blue-800">Download</a>
+                            <a href="javascript:void(0)" onclick="alertMessage('Viewing Version History...')" class="text-sm text-gray-600 hover:text-gray-800">History</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- === 5. ADMIN CONSOLE CONTENT (Hidden by default) === -->
+        <div id="admin-console-content" class="page-content hidden space-y-6 mt-8">
+            <p class="text-gray-600">Administrative tools for managing users, roles, workflow steps, and document visibility.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- User Management -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-blue-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">User Management</h3>
+                    <p class="text-gray-600 mb-4">Account creation, editing, and password resets (3.1).</p>
+                    <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Manage Users (14 total)</button>
+                </div>
+                
+                <!-- Role Assignment -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-yellow-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Role & Permissions</h3>
+                    <p class="text-gray-600 mb-4">Assign and update roles (Admin, Reviewer, PO, Applicant) (3.1).</p>
+                    <button class="w-full px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition">Configure Roles</button>
+                </div>
+
+                <!-- Workflow Configuration -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-emerald-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Workflow & Stages</h3>
+                    <p class="text-gray-600 mb-4">Configure basic linear workflow steps and project stages (3.2, 3.6).</p>
+                    <button class="w-full px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">Edit Workflow</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- === 6. NEW SUBMISSION CONTENT (Hidden by default) === -->
+        <div id="new-submission-content" class="page-content hidden space-y-6 mt-8 max-w-4xl mx-auto">
+            <p class="text-gray-600 text-center">Use this form to create a new proposal entry and submit initial documents for review.</p>
+
+            <div class="bg-white p-8 rounded-xl card-shadow">
+                <form onsubmit="event.preventDefault(); alertMessage('Proposal Submission initiated. Placeholder function only.');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Project Title -->
+                        <div>
+                            <label for="project-title" class="block text-sm font-medium text-gray-700 mb-1">Project Title <span class="text-red-500">*</span></label>
+                            <input type="text" id="project-title" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Sustainable Transport Initiative">
+                        </div>
+
+                        <!-- Project Category -->
+                        <div>
+                            <label for="project-category" class="block text-sm font-medium text-gray-700 mb-1">Category <span class="text-red-500">*</span></label>
+                            <select id="project-category" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                <option value="">Select Category</option>
+                                <option value="mitigation">Mitigation</option>
+                                <option value="adaptation">Adaptation</option>
+                                <option value="cross-cutting">Cross-Cutting</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Summary -->
+                    <div class="mt-6">
+                        <label for="project-summary" class="block text-sm font-medium text-gray-700 mb-1">Summary (Max 500 words) <span class="text-red-500">*</span></label>
+                        <textarea id="project-summary" rows="5" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Provide a brief, compelling summary of the proposal..."></textarea>
+                    </div>
+
+                    <!-- Document Upload (Mandatory Proposal Document) -->
+                    <div class="mt-6 p-4 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50">
+                        <label for="proposal-doc" class="block text-sm font-medium text-gray-700 mb-2">Upload Proposal Document (Using Template) <span class="text-red-500">*</span></label>
+                        <input type="file" id="proposal-doc" required class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                        <p class="text-xs text-gray-500 mt-2">Maximum file size: 10MB (PDF or DOCX only)</p>
+                    </div>
+
+                    <!-- Submission Button -->
+                    <div class="mt-8">
+                        <button type="submit" class="w-full py-3 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition duration-150 card-shadow">
+                            Submit Proposal for Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
     </main>
 
     <script>
+        // Array of all page content IDs
+        const pageContentIds = [
+            'dashboard-content', 
+            'my-projects-content', 
+            'reviews-content', 
+            'documents-content', 
+            'admin-console-content',
+            'new-submission-content'
+        ];
+
         // --- Navigation Logic ---
         function navigate(pageId) {
             const pageTitles = {
@@ -285,18 +491,24 @@
             
             // 2. Update Header Title and Content Visibility
             const titleElement = document.getElementById('main-content-title');
-            const contentElement = document.getElementById('dashboard-content');
-            
             titleElement.textContent = pageTitles[pageId] || pageId;
             
-            if (pageId === 'dashboard') {
-                contentElement.classList.remove('hidden');
+            // Hide all content containers
+            pageContentIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            // Show the selected content container
+            const selectedContentId = `${pageId}-content`;
+            const selectedContentElement = document.getElementById(selectedContentId);
+
+            if (selectedContentElement) {
+                 selectedContentElement.classList.remove('hidden');
             } else {
-                // Hide dashboard content when navigating away
-                contentElement.classList.add('hidden');
-                
-                // Show a message simulating the new page loading
-                alertMessage(`Navigating to ${pageTitles[pageId]}. (In a real app, the content of this page would load here.)`);
+                console.error(`Content element for pageId: ${pageId} not found with ID: ${selectedContentId}`);
             }
 
             // 3. Close notification dropdown if it's open
@@ -309,7 +521,7 @@
         // Simple placeholder function to simulate opening a project detail page
         function viewProject(projectId) {
             console.log("Navigating to Project Details for:", projectId);
-            alertMessage(`Viewing Project Details for: ${projectId}. (In a real app, this would open the Project Page.)`);
+            alertMessage(`Viewing Project Details for: ${projectId}. (In a real app, this would load the Project Details view/modal.)`);
         }
 
         // --- Notification Logic ---
