@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCCC Portal MVP Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --color-primary: #047857; /* Emerald 700 - Primary Green */
+            --color-secondary: #10b981; /* Emerald 500 - Secondary Green */
+            --color-accent: #2563eb; /* Blue 600 - For CTAs */
+            --color-bg: #f9fafb; /* Gray 50 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            min-height: 100vh;
+        }
+        .sidebar-item:hover {
+            background-color: #065f46; /* Darker green on hover */
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- Sidebar / Navigation (Role: Project Officer) -->
+    <div class="w-64 bg-gray-900 text-white flex flex-col h-screen fixed">
+        <div class="p-6 text-2xl font-bold text-white tracking-widest bg-gray-800">
+            NCCC PORTAL
+        </div>
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg bg-emerald-700 font-semibold transition duration-150">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Dashboard
+            </a>
+            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition duration-150">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                My Projects
+            </a>
+            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition duration-150">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M12 20.646A4 4 0 0112 15.354M12 20.646v-3.327m0-10v-3.327m0 3.327a4 4 0 100 5.292"></path></svg>
+                Reviews (Assigned)
+            </a>
+            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition duration-150">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2M7 7h10"></path></svg>
+                Documents
+            </a>
+            <a href="#" class="sidebar-item flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition duration-150">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Admin Console
+            </a>
+        </nav>
+        <!-- User Info / Logout -->
+        <div class="p-4 border-t border-gray-700">
+            <div class="text-sm font-medium">Project Officer: Jane Doe</div>
+            <button class="w-full mt-2 py-2 text-sm text-gray-300 bg-gray-700 hover:bg-gray-600 rounded-lg transition duration-150">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow ml-64 p-8">
+        <header class="flex justify-between items-center pb-6 border-b border-gray-200">
+            <h1 class="text-3xl font-semibold text-gray-800">System Dashboard (Basic)</h1>
+            <button class="flex items-center px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150 card-shadow">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                New Submission
+            </button>
+        </header>
+
+        <!-- KPI Cards (Count of projects by stage) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            <!-- Total Projects -->
+            <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-emerald-600">
+                <div class="text-sm font-medium text-gray-500">Total Projects</div>
+                <div class="mt-1 flex justify-between items-end">
+                    <p class="text-4xl font-extrabold text-gray-900">125</p>
+                    <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                </div>
+            </div>
+
+            <!-- Concept Stage -->
+            <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-yellow-600">
+                <div class="text-sm font-medium text-gray-500">In Concept Stage</div>
+                <div class="mt-1 flex justify-between items-end">
+                    <p class="text-4xl font-extrabold text-gray-900">22</p>
+                    <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+            </div>
+
+            <!-- Pending Review -->
+            <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-orange-600">
+                <div class="text-sm font-medium text-gray-500">Pending Review</div>
+                <div class="mt-1 flex justify-between items-end">
+                    <p class="text-4xl font-extrabold text-gray-900">18</p>
+                    <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 003 12c0 2.916.73 5.66 2.023 8.163a11.984 11.984 0 0015.954 0A12.01 12.01 0 0021 12c0-4.084-1.38-7.85-3.382-10.976z"></path></svg>
+                </div>
+            </div>
+
+            <!-- Approved / Implementation -->
+            <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-green-600">
+                <div class="text-sm font-medium text-gray-500">Approved & Active</div>
+                <div class="mt-1 flex justify-between items-end">
+                    <p class="text-4xl font-extrabold text-gray-900">75</p>
+                    <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0H9m-2 0H5m12 0v-6a2 2 0 00-2-2h-2a2 2 0 00-2 2v6m4-6a2 2 0 00-2-2h-2a2 2 0 00-2 2v6m4-6a2 2 0 012 2v6m0 0h-4m2 0a2 2 0 002-2v-6m-2 0v6"></path></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area: Recent Submissions & Activity Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+
+            <!-- Recent Submissions Table (Placeholder for 3.7 Simple Proposal Submission) -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl card-shadow overflow-x-auto">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Submissions</h2>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project Title</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Example 1 -->
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer" onclick="viewProject('P-2024-045')">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Coastal Erosion Resilience</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Adaptation</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Review</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 hours ago</td>
+                        </tr>
+                        <!-- Example 2 -->
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer" onclick="viewProject('P-2024-044')">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Renewable Energy Microgrid</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Mitigation</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">Submission</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 day ago</td>
+                        </tr>
+                        <!-- Example 3 -->
+                        <tr class="hover:bg-gray-50 transition duration-150 cursor-pointer" onclick="viewProject('P-2024-043')">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Sustainable Agriculture Program</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Adaptation</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 days ago</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- High-Level Activity Log Indicators (Placeholder for 3.4 Audit Logging) -->
+            <div class="bg-white p-6 rounded-xl card-shadow">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">High-Level Activity</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                        <p class="text-sm text-gray-700"><strong>27</strong> New Document Uploads last 7 days.</p>
+                    </li>
+                    <li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                        <p class="text-sm text-gray-700"><strong>12</strong> Workflow Transitions (e.g., Review to Approval).</p>
+                    </li>
+                    <li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                        <p class="text-sm text-gray-700"><strong>3</strong> Failed Login Attempts (Last 24h).</p>
+                    </li>
+                    <li class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                        <p class="text-sm text-gray-700"><strong>5</strong> Reviewer Assignment updates.</p>
+                    </li>
+                </ul>
+
+                <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Reviewer Summary</h3>
+                <div class="text-sm text-gray-600 space-y-2">
+                    <div class="flex justify-between">
+                        <span>Assigned Reviews:</span>
+                        <span class="font-medium text-gray-800">45</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Completed Reviews (Today):</span>
+                        <span class="font-medium text-green-600">3</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Overdue Reviews:</span>
+                        <span class="font-medium text-red-600">2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple placeholder function to simulate navigation or modal opening
+        function viewProject(projectId) {
+            console.log("Navigating to Project Details for:", projectId);
+            // In a real application, this would load a project detail page or modal
+            alertMessage(`Viewing Project Details for: ${projectId}. (In a real app, this would open the Project Page.)`);
+        }
+
+        // Custom alert/message box implementation (as per instructions, avoiding window.alert)
+        function alertMessage(message) {
+            const messageBox = document.createElement('div');
+            messageBox.id = 'custom-message-box';
+            messageBox.className = 'fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50';
+            messageBox.innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">System Message</h3>
+                    <p class="text-gray-600 mb-4">${message}</p>
+                    <button id="close-message-box" class="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(messageBox);
+            
+            document.getElementById('close-message-box').onclick = function() {
+                document.body.removeChild(messageBox);
+            };
+        }
+
+        // Placeholder for initial setup
+        window.onload = () => {
+             console.log("NCCC Portal Dashboard Loaded.");
+        };
+
+    </script>
+</body>
+</html>
